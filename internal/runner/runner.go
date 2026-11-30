@@ -132,7 +132,9 @@ func (r *Runner) Run(ctx context.Context, req Request) (Result, error) {
 
 func writeModule(dir string, task Task, code, goSum string) error {
 	var mod strings.Builder
-	fmt.Fprintf(&mod, "module example.com/%s\n\ngo 1.24\n", task.Package)
+	// go 1.27 matches the runner's toolchain: vet in go test rejects standard library
+	// packages newer than the module's go line, such as encoding/json/v2.
+	fmt.Fprintf(&mod, "module example.com/%s\n\ngo 1.27\n", task.Package)
 	for path, version := range task.Requires {
 		fmt.Fprintf(&mod, "\nrequire %s %s\n", path, version)
 	}
