@@ -57,9 +57,9 @@ func TestSiteSolutions(t *testing.T) {
 			if len(task.Requires) > 0 && r.GoSum == "" {
 				t.Skip("needs RUNNER_GOSUM for " + strings.Join(keys(task.Requires), ", "))
 			}
-			// The site keeps fixtures in several modules: the main one, x/sync tasks on Go 1.24 and on Go 1.27.
+			// The site keeps fixtures in several modules: the main one, x/sync tasks on Go 1.24 and on Go 1.27, data katas.
 			var dirs []string
-			for _, module := range []string{"practice", "practice-errgroup", "practice-sync"} {
+			for _, module := range []string{"practice", "practice-errgroup", "practice-sync", "practice-data"} {
 				d := filepath.Join(site, "docs/verification/fixtures", module, task.Package)
 				if _, err := os.Stat(filepath.Join(d, task.Package+".go")); err == nil {
 					dirs = append(dirs, d)
