@@ -18,6 +18,8 @@ cases = [
     ("p-parallelfetch", site / "docs/verification/fixtures/practice-errgroup/parallelfetch"),
     # testing/synctest and x/sync/singleflight from the warm cache, on Go 1.27.
     ("p-singleflight", site / "docs/verification/fixtures/practice-sync/loader"),
+    # database/sql with the fake driver in the test file, on Go 1.27.
+    ("p-getaccount", site / "docs/verification/fixtures/practice-data/getaccount"),
 ]
 
 
