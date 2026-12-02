@@ -16,6 +16,8 @@ cases = [
     ("p-money", site / "docs/verification/fixtures/practice/money"),
     ("p-workerpool", site / "docs/verification/fixtures/practice/workerpool"),
     ("p-parallelfetch", site / "docs/verification/fixtures/practice-errgroup/parallelfetch"),
+    # testing/synctest and x/sync/singleflight from the warm cache, on Go 1.27.
+    ("p-singleflight", site / "docs/verification/fixtures/practice-sync/loader"),
 ]
 
 

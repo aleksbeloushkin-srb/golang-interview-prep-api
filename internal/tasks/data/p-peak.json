@@ -1,0 +1,6 @@
+{
+  "id": "p-peak",
+  "package": "peak",
+  "testFile": "peak_test.go",
+  "tests": "package peak\n\nimport (\n\t\"sync\"\n\t\"testing\"\n)\n\nfunc TestObserveKeepsTheLargest(t *testing.T) {\n\tvar p Peak\n\tif got := p.Load(); got != 0 {\n\t\tt.Fatalf(\"zero Peak: Load() = %d, want 0\", got)\n\t}\n\tfor _, x := range []int64{3, 9, 7, 9, 0} {\n\t\tp.Observe(x)\n\t}\n\tif got := p.Load(); got != 9 {\n\t\tt.Fatalf(\"after Observe 3, 9, 7, 9, 0: Load() = %d, want 9\", got)\n\t}\n}\n\n// Eight goroutines observe interleaved values; the largest is known. A load, a\n// comparison and a separate store lose an update when another goroutine stores\n// in between, and -race stays silent: every access is atomic. Only the result shows it.\nfunc TestNoUpdateIsLost(t *testing.T) {\n\tconst goroutines, values = 8, 2000\n\twant := int64((values-1)*goroutines + goroutines - 1)\n\tfor round := range 50 {\n\t\tvar p Peak\n\t\tvar wg sync.WaitGroup\n\t\tfor g := range goroutines {\n\t\t\twg.Add(1)\n\t\t\tgo func() {\n\t\t\t\tdefer wg.Done()\n\t\t\t\tfor i := range values {\n\t\t\t\t\tp.Observe(int64(i*goroutines + g))\n\t\t\t\t}\n\t\t\t}()\n\t\t}\n\t\twg.Wait()\n\t\tif got := p.Load(); got != want {\n\t\t\tt.Fatalf(\"round %d: Load() = %d, want %d: a larger value was overwritten by a smaller one\", round, got, want)\n\t\t}\n\t}\n}\n"
+}
