@@ -26,10 +26,13 @@ import (
 	_ "sync"
 	_ "sync/atomic"
 	"testing"
+	_ "testing/synctest"
 	_ "time"
 	_ "unicode/utf8"
 
 	_ "golang.org/x/sync/errgroup"
+	_ "golang.org/x/sync/semaphore" // the sync track suggests it next to singleflight
+	_ "golang.org/x/sync/singleflight"
 )
 
 func TestWarm(t *testing.T) {}

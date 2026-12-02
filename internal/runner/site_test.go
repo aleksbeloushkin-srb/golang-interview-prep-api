@@ -57,10 +57,18 @@ func TestSiteSolutions(t *testing.T) {
 			if len(task.Requires) > 0 && r.GoSum == "" {
 				t.Skip("needs RUNNER_GOSUM for " + strings.Join(keys(task.Requires), ", "))
 			}
-			dir := filepath.Join(site, "docs/verification/fixtures/practice", task.Package)
-			if len(task.Requires) > 0 {
-				dir = filepath.Join(site, "docs/verification/fixtures/practice-errgroup", task.Package)
+			// The site keeps fixtures in several modules: the main one, x/sync tasks on Go 1.24 and on Go 1.27.
+			var dirs []string
+			for _, module := range []string{"practice", "practice-errgroup", "practice-sync"} {
+				d := filepath.Join(site, "docs/verification/fixtures", module, task.Package)
+				if _, err := os.Stat(filepath.Join(d, task.Package+".go")); err == nil {
+					dirs = append(dirs, d)
+				}
 			}
+			if len(dirs) != 1 {
+				t.Fatalf("package %s: want one fixture in the site, found %d: %v", task.Package, len(dirs), dirs)
+			}
+			dir := dirs[0]
 			solution, err := os.ReadFile(filepath.Join(dir, task.Package+".go"))
 			if err != nil {
 				t.Fatal(err)
