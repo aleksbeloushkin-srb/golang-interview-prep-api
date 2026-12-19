@@ -15,6 +15,7 @@ import (
 	_ "fmt"
 	_ "io"
 	_ "iter"
+	_ "maps"
 	_ "math/rand/v2"
 	_ "net"
 	_ "net/http"
